@@ -1,0 +1,40 @@
+name: Build Superhero Arena Android APK
+
+on:
+  push:
+    branches: [lupin-superhero-arena]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    name: Export Android APK
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.2.2
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify project files
+        run: |
+          test -f project.godot
+          test -f Arena/Main.tscn
+          test -f Arena/main.gd
+          mkdir -p build
+
+      - name: Import Godot assets
+        run: godot --headless --editor --path . --quit
+
+      - name: Export Android APK
+        run: godot --headless --path . --export-debug "Android" build/superhero-arena.apk
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: superhero-arena-android-apk
+          path: build/superhero-arena.apk
+          if-no-files-found: error
+          retention-days: 14
