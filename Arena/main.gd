@@ -227,10 +227,15 @@ func _build_hud() -> void:
 	overlay.add_child(panel)
 	var title := Label.new()
 	title.name = "OverlayTitle"
-	title.text = "PAUSED"
+	title.text = "SUPERHERO ARENA"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_font_size_override("font_size",30)
 	panel.add_child(title)
+	var guide := Label.new()
+	guide.text = "Move with the left pad. PUNCH for combos • BLADE for heavy hits • POWER for Nova • DODGE to evade."
+	guide.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	guide.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	panel.add_child(guide)
 	var start := Button.new()
 	start.text = "START BATTLE"
 	start.custom_minimum_size.y = 48
@@ -406,7 +411,9 @@ func _toggle_pause() -> void:
 		return
 	paused = not paused
 	overlay.visible = paused
-	get_tree().paused = false
+	var title = overlay.find_child("OverlayTitle",true,false)
+	if title:
+		title.text = "PAUSED"
 
 func _end_game() -> void:
 	game_over = true
