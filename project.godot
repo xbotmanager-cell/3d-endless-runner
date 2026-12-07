@@ -10,8 +10,8 @@ config_version=5
 
 [application]
 
-config/name="3D Endless Runner"
-run/main_scene="res://Levels/Level.tscn"
+config/name="Superhero Arena"
+run/main_scene="res://Arena/Main.tscn"
 config/features=PackedStringArray("4.2")
 config/icon="res://icon.png"
 
