@@ -35,6 +35,8 @@ func _ready() -> void:
 	_spawn_hero()
 	_spawn_enemy()
 	_build_hud()
+	paused = true
+	overlay.visible = true
 	_update_hud()
 	message_label.text = "WAVE 1  •  ELIMINATE THE ENEMY"
 
@@ -229,6 +231,11 @@ func _build_hud() -> void:
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_font_size_override("font_size",30)
 	panel.add_child(title)
+	var start := Button.new()
+	start.text = "START BATTLE"
+	start.custom_minimum_size.y = 48
+	start.pressed.connect(_start_game)
+	panel.add_child(start)
 	var resume := Button.new()
 	resume.text = "RESUME"
 	resume.custom_minimum_size.y = 48
@@ -389,6 +396,10 @@ func _update_hud() -> void:
 		energy_bar.value = energy
 		score_label.text = "SCORE  %06d" % score
 		wave_label.text = "WAVE %02d" % wave
+
+func _start_game() -> void:
+	paused = false
+	overlay.visible = false
 
 func _toggle_pause() -> void:
 	if game_over:
