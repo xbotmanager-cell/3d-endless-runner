@@ -270,9 +270,9 @@ func _add_hold_button(label_text: String, pos: Vector2, size_value: Vector2, par
 	var b := _button(label_text,pos,size_value,parent)
 	b.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
 	b.button_down.connect(func(): move_vector = direction)
-	b.button_up.connect(func(): if move_vector == direction: move_vector = Vector2.ZERO)
+	b.button_up.connect(_release_move.bind(direction))
 
-func _physics_process(delta: float) -> void:
+func _release_move(direction: Vector2) -> void:\n\tif move_vector == direction:\n\t\tmove_vector = Vector2.ZERO\n\nfunc _physics_process(delta: float) -> void:
 	if paused or game_over:
 		return
 	attack_cooldown = maxf(0,attack_cooldown-delta)
